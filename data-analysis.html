@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#fff8f7" />
+  <meta name="robots" content="noindex"><title>模拟结果 · 数据分析</title>
+  <meta name="description" content="40道生活化场景题，从语言、逻辑、空间、内省、人际、动觉、音乐、自然、创造与美学十个维度了解你的天赋组合。" />
+  <style>
+    :root{
+      --paper:#fffaf8;--paper-2:#fff3f1;--ink:#241d2b;--muted:#746d7b;
+      --line:#eadfe7;--coral:#ff6b75;--violet:#7653c7;--gold:#f4b942;
+      --mint:#4fae9f;--blue:#596bd6;--shadow:0 18px 55px rgba(66,38,75,.12);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);background:
+      radial-gradient(circle at 10% 5%,rgba(255,107,117,.13),transparent 28rem),
+      radial-gradient(circle at 96% 60%,rgba(118,83,199,.12),transparent 32rem),var(--paper);
+      font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:16px;line-height:1.65}
+    button{font:inherit}
+    .shell{width:min(100%,940px);margin:auto;padding:24px 20px 72px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.04em}
+    .mark{width:42px;height:42px;border-radius:15px;position:relative;background:linear-gradient(135deg,var(--coral),#ffb36d 45%,var(--violet));box-shadow:0 10px 25px rgba(255,107,117,.24)}
+    .mark:after{content:"";position:absolute;inset:11px;border:3px solid white;border-radius:50%}
+    .panel{background:rgba(255,255,255,.86);border:1px solid rgba(222,207,219,.82);border-radius:30px;box-shadow:var(--shadow);backdrop-filter:blur(12px)}
+    .hero{padding:52px 50px;margin-top:26px;overflow:hidden;position:relative}
+    .hero:after{content:"";position:absolute;width:320px;height:320px;right:-100px;top:-110px;border-radius:50%;border:70px solid rgba(118,83,199,.07)}
+    .eyebrow{font-size:.86rem;font-weight:800;letter-spacing:.13em;color:var(--violet);text-transform:uppercase}
+    h1{position:relative;z-index:1;margin:14px 0 14px;max-width:690px;font-family:"Arial Black","PingFang SC",sans-serif;font-size:clamp(2.8rem,8vw,5.9rem);line-height:.98;letter-spacing:-.07em}
+    .hero p{position:relative;z-index:1;max-width:660px;color:var(--muted);font-size:1.13rem;margin:0}
+    .facts{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0}
+    .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;color:#584d61}
+    .primary,.secondary{border:0;border-radius:16px;padding:15px 24px;font-weight:800;cursor:pointer;transition:.2s;min-height:52px}
+    .primary{color:white;background:linear-gradient(115deg,var(--coral),var(--violet));box-shadow:0 12px 28px rgba(118,83,199,.24)}
+    .primary:hover{transform:translateY(-2px)}
+    .primary:focus-visible,.secondary:focus-visible,.option:focus-visible{outline:4px solid rgba(89,107,214,.24);outline-offset:3px}
+    .secondary{color:var(--violet);background:#f5effb;border:1px solid #e5d8f2}
+    .mini-map{margin-top:26px;padding:25px 28px}
+    .dimension-cloud{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+    .dimension-cloud span{padding:10px 8px;text-align:center;border-radius:14px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:.9rem}
+    .notice{margin-top:16px;color:#827a88;font-size:.86rem}
+    #quiz,#result{display:none;margin-top:26px}
+    .quiz-card{padding:32px}
+    .progress-top{display:flex;justify-content:space-between;gap:14px;align-items:center;color:var(--muted);font-weight:700}
+    .track{height:9px;border-radius:99px;background:#eee7ee;margin:14px 0 32px;overflow:hidden}
+    .fill{height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--violet));border-radius:inherit;transition:width .25s}
+    .question-kicker{color:var(--violet);font-weight:800;font-size:.86rem;letter-spacing:.08em}
+    .question{font-size:clamp(1.45rem,4vw,2.05rem);line-height:1.35;margin:8px 0 28px;font-weight:800;min-height:88px}
+    .options{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+    .option{background:white;border:1.5px solid var(--line);color:#5c5363;border-radius:16px;padding:16px 8px;cursor:pointer;font-weight:700;min-height:78px;transition:.16s}
+    .option:hover{border-color:#c7b1df;background:#fbf8ff;transform:translateY(-2px)}
+    .option small{display:block;color:#948b99;font-weight:500;margin-top:2px}
+    .result-head{padding:42px 42px 30px;text-align:center}
+    .result-head h2{font-family:"Arial Black","PingFang SC",sans-serif;font-size:clamp(2.1rem,6vw,3.7rem);line-height:1.1;margin:10px 0;letter-spacing:-.04em}
+    .result-head p{color:var(--muted);margin:0 auto;max-width:620px}
+    .chart-wrap{padding:20px 20px 30px;display:flex;justify-content:center;overflow:auto}
+    #radar{width:min(720px,100%);height:auto;overflow:visible}
+    .section{padding:34px;margin-top:20px}
+    .section h3{font-size:1.55rem;margin:0 0 8px}
+    .section-lead{color:var(--muted);margin:0 0 24px}
+    .top-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .talent-card{border-radius:20px;padding:22px;color:white;min-height:230px;position:relative;overflow:hidden}
+    .talent-card:after{content:"";position:absolute;width:120px;height:120px;border:25px solid rgba(255,255,255,.1);border-radius:50%;right:-42px;bottom:-48px}
+    .talent-rank{font-size:.78rem;font-weight:800;letter-spacing:.12em;opacity:.84}
+    .talent-card h4{font-size:1.45rem;margin:8px 0}
+    .talent-card p{font-size:.92rem;margin:0;opacity:.95}
+    .talent-card strong{display:block;font-size:2rem;line-height:1;margin-top:18px}
+    .bars{display:grid;gap:16px;margin-top:22px}
+    .bar-row{display:grid;grid-template-columns:106px 1fr 48px;align-items:center;gap:12px}
+    .bar-label{font-weight:800}.bar-track{height:12px;background:#eee7ee;border-radius:99px;overflow:hidden}.bar-fill{height:100%;border-radius:inherit}.bar-score{text-align:right;font-weight:900}
+    .career-list{display:grid;gap:14px;margin-top:22px}
+    .career{display:grid;grid-template-columns:1fr auto;gap:12px;padding:24px;border:1px solid var(--line);border-radius:20px;background:#fff}
+    .career h4{font-size:1.35rem;margin:0}.career p{grid-column:1/-1;color:#625968;margin:0}.career .why{background:#faf5fb;border-radius:13px;padding:13px 15px;color:#4e4356}.match{font-weight:900;color:var(--violet);font-size:1.2rem}
+    .restart{display:flex;justify-content:center;margin-top:26px}
+    .footer{text-align:center;color:#8a818e;font-size:.84rem;margin-top:26px}
+    @media(max-width:700px){
+      .shell{padding:16px 14px 52px}.hero{padding:36px 24px;border-radius:24px}.hero p{font-size:1rem}
+      .dimension-cloud{grid-template-columns:repeat(2,1fr)}.quiz-card,.section,.result-head{padding:24px 18px}
+      .options{grid-template-columns:1fr}.option{min-height:58px;text-align:left;padding:12px 16px}.option small{display:inline;margin-left:8px}
+      .question{min-height:0}.top-grid{grid-template-columns:1fr}.talent-card{min-height:0}.bar-row{grid-template-columns:88px 1fr 40px}.career{padding:19px}
+    }
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+    #result{--accent:#6037c8;--mark:#8059ec;--quiet:#565368;--edge:#e4e2ed;max-width:660px;margin-inline:auto;color:#27243a}
+    #result .panel{background:white;border:1px solid #ebe6f2;border-radius:20px;box-shadow:0 6px 24px #3923620a;backdrop-filter:none}
+    #result .result-head{background:linear-gradient(145deg,#5533bd,#754bd3);color:#fff;text-align:left;padding:clamp(20px,5vw,36px) clamp(16px,5vw,36px) 40px;border:none}
+    #result .result-head .eyebrow,#result .result-head p{color:#fff}
+    #result .result-head h2{font-size:clamp(1.65rem,6vw,2.8rem);overflow-wrap:anywhere}
+    .report-lead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+    #result .chart-panel{position:relative;margin-top:-18px;margin-inline:10px}
+    #result .section h3{font-size:1.32rem}
+    #result .section-lead{color:var(--quiet);margin-bottom:14px}
+    .report-tags{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 10px;padding:0;list-style:none}
+    .report-tags li{border:1px solid #ffffff7a;border-radius:999px;padding:3px 10px;font-size:.875rem}
+    .report-meter{width:56px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--mark) var(--score),#e4dcf7 0);font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent)}
+    .report-meter>span{width:calc(100% - 8px);aspect-ratio:1;display:grid;place-content:center;text-align:center;border-radius:50%;background:#fcfbff;font-size:.875rem;line-height:1.2}
+    #leadScore .report-meter{width:80px;background:conic-gradient(#e2d2ff var(--score),#a187dc 0)}
+    #leadScore .report-meter>span{width:calc(100% - 10px);font-size:1.15rem}
+    .report-meter small{font-size:.67rem;font-weight:600}
+    #result .chart-wrap{padding:0;overflow:visible}
+    #radar{max-width:440px;display:block}
+    .report-insight{margin-top:8px;background:#f8f6fc;border:1px solid #eee8f7;border-radius:14px;padding:14px}
+    .report-insight h4,.report-insight p{margin:0 0 6px}
+    .report-insight strong{color:var(--accent)}
+    .fit-groups{display:grid;gap:8px;margin:12px 0 0}
+    .fit-groups>div{display:grid;grid-template-columns:6.2em minmax(0,1fr);align-items:start;gap:8px;font-size:.8125rem}
+    .fit-groups dt{border-radius:7px;padding:3px 6px;background:#eaf6ee;color:#246244;text-align:center;font-weight:700}
+    .fit-groups>div+div dt{background:#fff0e7;color:#8c4829}
+    .fit-groups dd{margin:0;display:flex;flex-wrap:wrap;gap:5px}
+    .fit-groups dd span{background:#eee8fa;color:#43345c;padding:3px 7px;border-radius:7px}
+    #result .bars{gap:12px;margin-top:14px}
+    #result .bar-row{grid-template-columns:28px 4.5em minmax(0,1fr) 2.6em;gap:7px;min-height:32px;font-size:.875rem}
+    #result .bar-label{font-weight:500}
+    #result .bar-row.peak .bar-label{color:var(--accent);font-weight:800}
+    #result .bar-track{height:8px;background:#ece7f7}
+    .dim-icon{display:grid;place-items:center;border-radius:8px;background:#f0ebfa;width:28px;height:28px}
+    #result .career{display:block;padding:12px;border:1px solid var(--edge);border-radius:14px;background:linear-gradient(150deg,#fcfcfe,#f6f6fa 58%,#f1f1f6);box-shadow:inset 0 1px #fff}
+    .career summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:30px minmax(0,1fr) 56px 12px;gap:8px;align-items:center;min-height:56px}
+    .career summary::-webkit-details-marker{display:none}
+    .career summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:5px}
+    .job-rank{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#eee8ff;color:var(--accent);font-size:.875rem;font-weight:700}
+    .career:first-child .job-rank{background:#6c42d5;color:white}
+    .job-title{color:var(--accent);font-weight:800;overflow-wrap:anywhere;line-height:1.4}
+    .job-short{display:block;color:var(--quiet);font-size:.8125rem;font-weight:500;margin-top:4px}
+    .career[open] .job-short{display:none}
+    .career[open] .job-chevron{transform:rotate(180deg)}
+    .job-detail{border-top:1px solid var(--edge);display:grid;gap:8px;margin-top:10px;padding-top:10px;font-size:.9375rem}
+    #result .career .job-detail p{color:#3b354c}
+    .job-detail b{color:var(--accent)}
+    .plan-list{padding:0;margin:16px 0 0;list-style:none;display:grid;gap:12px}
+    .plan-list li{background:#f6f3fc;border-radius:12px;padding:12px 14px}
+    .plan-list h4,.plan-list p{margin:0}
+    .plan-list h4 span{color:var(--accent);font-size:.875rem;margin-left:6px}
+    .plan-list p{margin-top:5px}
+    .plan-list .plan-output{background:white;color:#443656;border-radius:8px;padding:7px 10px;margin-top:8px;font-size:.875rem}
+    #result [hidden]{display:none!important}
+
+  .demo-links{max-width:660px;margin:16px auto;color:#4b3c64}
+  .demo-links a,.demo-nav a{color:#6037c8;text-underline-offset:.2em}
+  .demo-nav{display:flex;gap:12px;flex-wrap:wrap;border-top:1px solid #ece7f2;margin-top:20px;padding-top:14px}
+  .demo-nav a{display:inline-flex;align-items:center;min-height:44px}
+  .demo-badge{display:inline-block;margin:0 0 8px;padding:3px 10px;border-radius:999px;background:#eee8ff;color:#4e2c9b;font-size:.875rem;font-weight:700}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><span>天赋方向实验室</span></div>
+
+    
+
+    
+
+    <section id="result" style="display:block"><div class="demo-links"><span class="demo-badge">模拟作答 · 6 / 10</span> <a href="index.html">查看全部示例</a></div>
+      <div class="panel result-head">
+        <div class="eyebrow" id="reportKicker">优先探索 · 第 1 名</div>
+        <div class="report-lead"><div><h2 id="profileName">数据分析 / 商业分析</h2><p id="profileSummary">不仅要发现数据规律，还要解释结论、识别假设，并支持真实决策。</p></div><div id="leadScore"><div class="report-meter" style="--score:88%" role="img" aria-label="探索指数 88%"><span>88%<small>探索指数</small></span></div></div></div>
+        <ul class="report-tags" id="topTalents" aria-label="本次突出维度"><li>逻辑推理</li><li>语言表达</li><li>自我洞察</li></ul>
+        <p style="font-size:.8125rem">探索指数不代表胜任、录取或成功概率。</p>
+      </div>
+      <div class="panel section chart-panel">
+        <h3>你的十维图谱</h3><p class="section-lead">紫色加粗标出本次较突出的维度。每维至少需要 3 道有效回答。</p>
+        <div class="chart-wrap"><svg id="radar" viewBox="0 0 360 288" role="img" aria-label="十维天赋雷达图"><polygon points="180,126.8 190.10990633943055,130.08490769675092 196.35817208027663,138.6849076967509 196.35817208027663,149.3150923032491 190.10990633943055,157.91509230324908 180,161.2 169.89009366056948,157.91509230324908 163.64182791972337,149.3150923032491 163.64182791972337,138.6849076967509 169.89009366056945,130.08490769675092" fill="none" stroke="#ddd2df" stroke-width="1.5"/><polygon points="180,109.6 200.21981267886108,116.1698153935018 212.71634416055326,133.36981539350182 212.71634416055326,154.63018460649818 200.21981267886108,171.8301846064982 180,178.4 159.78018732113892,171.8301846064982 147.28365583944674,154.6301846064982 147.2836558394467,133.36981539350182 159.78018732113892,116.1698153935018" fill="none" stroke="#ddd2df" stroke-width="1.5"/><polygon points="180,92.4 210.32971901829163,102.25472309025271 229.07451624082992,128.0547230902527 229.07451624082992,159.9452769097473 210.32971901829163,185.7452769097473 180,195.6 149.6702809817084,185.7452769097473 130.92548375917008,159.9452769097473 130.92548375917008,128.0547230902527 149.67028098170837,102.25472309025272" fill="none" stroke="#ddd2df" stroke-width="1.5"/><polygon points="180,75.2 220.43962535772215,88.33963078700361 245.43268832110655,122.73963078700362 245.43268832110655,165.26036921299638 220.43962535772215,199.6603692129964 180,212.8 139.56037464227785,199.6603692129964 114.56731167889345,165.26036921299638 114.56731167889343,122.73963078700362 139.56037464227785,88.33963078700363" fill="none" stroke="#ddd2df" stroke-width="1.5"/><polygon points="180,58 230.5495316971527,74.42453848375452 261.7908604013832,117.42453848375453 261.7908604013832,170.57546151624547 230.5495316971527,213.57546151624547 180,230 129.45046830284733,213.57546151624547 98.2091395986168,170.5754615162455 98.20913959861679,117.42453848375453 129.4504683028473,74.42453848375453" fill="none" stroke="#ddd2df" stroke-width="1.5"/><line x1="180" y1="144" x2="180" y2="58" stroke="#e8dfe9"/><line x1="180" y1="144" x2="230.5495316971527" y2="74.42453848375452" stroke="#e8dfe9"/><line x1="180" y1="144" x2="261.7908604013832" y2="117.42453848375453" stroke="#e8dfe9"/><line x1="180" y1="144" x2="261.7908604013832" y2="170.57546151624547" stroke="#e8dfe9"/><line x1="180" y1="144" x2="230.5495316971527" y2="213.57546151624547" stroke="#e8dfe9"/><line x1="180" y1="144" x2="180" y2="230" stroke="#e8dfe9"/><line x1="180" y1="144" x2="129.45046830284733" y2="213.57546151624547" stroke="#e8dfe9"/><line x1="180" y1="144" x2="98.2091395986168" y2="170.5754615162455" stroke="#e8dfe9"/><line x1="180" y1="144" x2="98.20913959861679" y2="117.42453848375453" stroke="#e8dfe9"/><line x1="180" y1="144" x2="129.4504683028473" y2="74.42453848375453" stroke="#e8dfe9"/><polygon points="180,68.32 227.51655979532353,78.59906617472924 236.43569367695443,125.66293155379063 246.2505969251204,165.52612382815883 214.87917687103536,192.0070684462094 180,198.18 148.15379503079382,187.83254075523465 128.4717579471286,160.74254075523464 128.47175794712857,127.25745924476536 145.12082312896464,95.99293155379061" fill="#a98aff38" stroke="#8059ec" stroke-width="2.5" stroke-linejoin="round"/><circle cx="180" cy="68.32" r="4.5" fill="#8059ec" stroke="white" stroke-width="1.5"/><text x="180" y="22" text-anchor="middle" font-size="17" font-weight="800" fill="#6037c8">语言表达</text><text x="180" y="39" text-anchor="middle" font-size="15" fill="#565368">88分</text><circle cx="227.51655979532353" cy="78.59906617472924" r="4.5" fill="#8059ec" stroke="white" stroke-width="1.5"/><text x="249.35865977051185" y="44.5359946637562" text-anchor="middle" font-size="17" font-weight="800" fill="#6037c8">逻辑推理</text><text x="249.35865977051185" y="61.5359946637562" text-anchor="middle" font-size="15" fill="#565368">94分</text><circle cx="236.43569367695443" cy="125.66293155379063" r="3" fill="#8059ec" stroke="white" stroke-width="1.5"/><text x="292.22466892282813" y="103.53599466375621" text-anchor="middle" font-size="17" font-weight="500" fill="#514961">空间视觉</text><text x="292.22466892282813" y="120.53599466375621" text-anchor="middle" font-size="15" fill="#565368">69分</text><circle cx="246.2505969251204" cy="165.52612382815883" r="4.5" fill="#8059ec" stroke="white" stroke-width="1.5"/><text x="292.22466892282813" y="176.4640053362438" text-anchor="middle" font-size="17" font-weight="800" fill="#6037c8">自我洞察</text><text x="292.22466892282813" y="193.4640053362438" text-anchor="middle" font-size="15" fill="#565368">81分</text><circle cx="214.87917687103536" cy="192.0070684462094" r="3" fill="#8059ec" stroke="white" stroke-width="1.5"/><text x="249.35865977051185" y="235.46400533624382" text-anchor="middle" font-size="17" font-weight="500" fill="#514961">人际理解</text><text x="249.35865977051185" y="252.46400533624382" text-anchor="middle" font-size="15" fill="#565368">69分</text><circle cx="180" cy="198.18" r="3" fill="#8059ec" stroke="white" stroke-width="1.5"/><text x="180" y="258" text-anchor="middle" font-size="17" font-weight="500" fill="#514961">身体动觉</text><text x="180" y="275" text-anchor="middle" font-size="15" fill="#565368">63分</text><circle cx="148.15379503079382" cy="187.83254075523465" r="3" fill="#8059ec" stroke="white" stroke-width="1.5"/><text x="110.64134022948818" y="235.46400533624382" text-anchor="middle" font-size="17" font-weight="500" fill="#514961">音乐感知</text><text x="110.64134022948818" y="252.46400533624382" text-anchor="middle" font-size="15" fill="#565368">63分</text><circle cx="128.4717579471286" cy="160.74254075523464" r="3" fill="#8059ec" stroke="white" stroke-width="1.5"/><text x="67.77533107717188" y="176.46400533624382" text-anchor="middle" font-size="17" font-weight="500" fill="#514961">自然观察</text><text x="67.77533107717188" y="193.46400533624382" text-anchor="middle" font-size="15" fill="#565368">63分</text><circle cx="128.47175794712857" cy="127.25745924476536" r="3" fill="#8059ec" stroke="white" stroke-width="1.5"/><text x="67.77533107717187" y="103.53599466375621" text-anchor="middle" font-size="17" font-weight="500" fill="#514961">创造生成</text><text x="67.77533107717187" y="120.53599466375621" text-anchor="middle" font-size="15" fill="#565368">63分</text><circle cx="145.12082312896464" cy="95.99293155379061" r="3" fill="#8059ec" stroke="white" stroke-width="1.5"/><text x="110.64134022948815" y="44.53599466375621" text-anchor="middle" font-size="17" font-weight="500" fill="#514961">美学感知</text><text x="110.64134022948815" y="61.53599466375621" text-anchor="middle" font-size="15" fill="#565368">69分</text></svg></div>
+        <aside class="report-insight"><h4>你的能力组合特点</h4><div id="profileInsight"><p>你自评较常使用的做法集中在<strong>逻辑推理、语言表达、自我洞察</strong>。可以从这些维度相关的工作任务试起。</p><dl class="fit-groups"><div><dt>优先探索</dt><dd><span>数据分析 / 商业分析</span><span>用户研究 / 心理相关</span><span>教师 / 培训师</span></dd></div><div><dt>先试再决定</dt><dd><span>从推荐卡的小任务开始</span><span>低分不等于不适合</span></dd></div></dl></div></aside>
+      </div>
+      <div class="panel section">
+        <h3>十个维度，从高到低</h3><p class="section-lead">把分数当作探索顺序，而不是人与人比较的排名。</p>
+        <div class="bars" id="scoreBars"><div class="bar-row peak"><span class="dim-icon" aria-hidden="true">🔢</span><div class="bar-label">逻辑推理</div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:94%;background:#8059ec"></div></div><div class="bar-score">94</div></div><div class="bar-row peak"><span class="dim-icon" aria-hidden="true">📖</span><div class="bar-label">语言表达</div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:88%;background:#8059ec"></div></div><div class="bar-score">88</div></div><div class="bar-row peak"><span class="dim-icon" aria-hidden="true">🧠</span><div class="bar-label">自我洞察</div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:81%;background:#8059ec"></div></div><div class="bar-score">81</div></div><div class="bar-row "><span class="dim-icon" aria-hidden="true">📐</span><div class="bar-label">空间视觉</div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:69%;background:#ad98e6"></div></div><div class="bar-score">69</div></div><div class="bar-row "><span class="dim-icon" aria-hidden="true">🤝</span><div class="bar-label">人际理解</div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:69%;background:#ad98e6"></div></div><div class="bar-score">69</div></div><div class="bar-row "><span class="dim-icon" aria-hidden="true">🎨</span><div class="bar-label">美学感知</div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:69%;background:#ad98e6"></div></div><div class="bar-score">69</div></div><div class="bar-row "><span class="dim-icon" aria-hidden="true">👣</span><div class="bar-label">身体动觉</div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:63%;background:#ad98e6"></div></div><div class="bar-score">63</div></div><div class="bar-row "><span class="dim-icon" aria-hidden="true">🎵</span><div class="bar-label">音乐感知</div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:63%;background:#ad98e6"></div></div><div class="bar-score">63</div></div><div class="bar-row "><span class="dim-icon" aria-hidden="true">🌿</span><div class="bar-label">自然观察</div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:63%;background:#ad98e6"></div></div><div class="bar-score">63</div></div><div class="bar-row "><span class="dim-icon" aria-hidden="true">💡</span><div class="bar-label">创造生成</div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:63%;background:#ad98e6"></div></div><div class="bar-score">63</div></div></div>
+      </div>
+      <div class="panel section">
+        <h3>值得探索的职业方向</h3><p class="section-lead">最多展示 8 个。百分比是按岗位相关维度计算的探索指数，不是录取率或胜任概率。</p>
+        <div class="career-list" id="careerList"><details class="career" open><summary><span class="job-rank">1</span><span class="job-title">数据分析 / 商业分析<span class="job-short">不仅要发现数据规律，还要解释结论、识别假设，并支持真实决策。</span></span><div class="report-meter" style="--score:88%" role="img" aria-label="探索指数 88%"><span>88%</span></div><span class="job-chevron" aria-hidden="true">⌄</span></summary><div class="job-detail"><p><b>为什么推荐：</b>不仅要发现数据规律，还要解释结论、识别假设，并支持真实决策。</p><p><b>计入指数：</b>逻辑推理 94 分 · 语言表达 88 分 · 自我洞察 81 分</p><p><b>先确认：</b>是否能接受先清洗数据、核对口径，而不只是画图？</p><p><b>可以先试：</b>从公开数据挑一个问题，用两张图说明结论。</p></div></details><details class="career" open><summary><span class="job-rank">2</span><span class="job-title">用户研究 / 心理相关<span class="job-short">需要倾听和理解人，同时保持反思能力，用证据而不是直觉形成判断。</span></span><div class="report-meter" style="--score:81%" role="img" aria-label="探索指数 81%"><span>81%</span></div><span class="job-chevron" aria-hidden="true">⌄</span></summary><div class="job-detail"><p><b>为什么推荐：</b>需要倾听和理解人，同时保持反思能力，用证据而不是直觉形成判断。</p><p><b>计入指数：</b>人际理解 69 分 · 自我洞察 81 分 · 逻辑推理 94 分</p><p><b>先确认：</b>是否愿意整理访谈记录，并区分观察和自己的推测？</p><p><b>可以先试：</b>围绕一个日用品写五个不带暗示的访谈问题。</p></div></details><details class="career" open><summary><span class="job-rank">3</span><span class="job-title">教师 / 培训师<span class="job-short">需要把知识讲清楚、观察学习者反应，并根据反馈调整讲解方式。</span></span><div class="report-meter" style="--score:79%" role="img" aria-label="探索指数 79%"><span>79%</span></div><span class="job-chevron" aria-hidden="true">⌄</span></summary><div class="job-detail"><p><b>为什么推荐：</b>需要把知识讲清楚、观察学习者反应，并根据反馈调整讲解方式。</p><p><b>计入指数：</b>语言表达 88 分 · 人际理解 69 分 · 自我洞察 81 分</p><p><b>先确认：</b>是否喜欢准备讲解、收集反馈，并适应不同学习节奏？</p><p><b>可以先试：</b>用五分钟给一位朋友讲明白一个陌生概念。</p></div></details><details class="career" ><summary><span class="job-rank">4</span><span class="job-title">人力资源 / 组织发展<span class="job-short">需要理解人的动机、建立信任、做好沟通，并帮助个人与组织共同成长。</span></span><div class="report-meter" style="--score:79%" role="img" aria-label="探索指数 79%"><span>79%</span></div><span class="job-chevron" aria-hidden="true">⌄</span></summary><div class="job-detail"><p><b>为什么推荐：</b>需要理解人的动机、建立信任、做好沟通，并帮助个人与组织共同成长。</p><p><b>计入指数：</b>人际理解 69 分 · 语言表达 88 分 · 自我洞察 81 分</p><p><b>先确认：</b>是否愿意在持续沟通之外，认真做记录和评价？</p><p><b>可以先试：</b>为一个模拟岗位设计五个行为面试问题。</p></div></details><details class="career" ><summary><span class="job-rank">5</span><span class="job-title">建筑 / 空间设计<span class="job-short">要在脑中处理结构和空间关系，同时兼顾审美、功能与现实约束。</span></span><div class="report-meter" style="--score:77%" role="img" aria-label="探索指数 77%"><span>77%</span></div><span class="job-chevron" aria-hidden="true">⌄</span></summary><div class="job-detail"><p><b>为什么推荐：</b>要在脑中处理结构和空间关系，同时兼顾审美、功能与现实约束。</p><p><b>计入指数：</b>空间视觉 69 分 · 美学感知 69 分 · 逻辑推理 94 分</p><p><b>先确认：</b>是否能接受现场测量、预算和施工限制？</p><p><b>可以先试：</b>画一间小店的平面图，标出顾客的走动路线。</p></div></details><details class="career" ><summary><span class="job-rank">6</span><span class="job-title">产品经理 / 创新策划<span class="job-short">需要理解用户、拆解问题、提出方案，并在不同限制中持续调整。</span></span><div class="report-meter" style="--score:75%" role="img" aria-label="探索指数 75%"><span>75%</span></div><span class="job-chevron" aria-hidden="true">⌄</span></summary><div class="job-detail"><p><b>为什么推荐：</b>需要理解用户、拆解问题、提出方案，并在不同限制中持续调整。</p><p><b>计入指数：</b>创造生成 63 分 · 逻辑推理 94 分 · 人际理解 69 分</p><p><b>先确认：</b>是否愿意花时间沟通取舍、协调和跟进？</p><p><b>可以先试：</b>选一个常用功能，画出两种更容易完成任务的流程。</p></div></details><details class="career" ><summary><span class="job-rank">7</span><span class="job-title">工程技术 / 实验研发<span class="job-short">需要理解原理和结构，也要通过实际操作、测试与修正让方案运行。</span></span><div class="report-meter" style="--score:75%" role="img" aria-label="探索指数 75%"><span>75%</span></div><span class="job-chevron" aria-hidden="true">⌄</span></summary><div class="job-detail"><p><b>为什么推荐：</b>需要理解原理和结构，也要通过实际操作、测试与修正让方案运行。</p><p><b>计入指数：</b>逻辑推理 94 分 · 空间视觉 69 分 · 身体动觉 63 分</p><p><b>先确认：</b>遇到原型失败时，是否愿意记录细节并继续复测？</p><p><b>可以先试：</b>选一个常见小物件，画结构并做一个纸板原型。</p></div></details><details class="career" ><summary><span class="job-rank">8</span><span class="job-title">内容策划 / 编辑<span class="job-short">需要把复杂信息组织成清晰内容，同时持续产生选题，并控制表达风格与呈现质量。</span></span><div class="report-meter" style="--score:73%" role="img" aria-label="探索指数 73%"><span>73%</span></div><span class="job-chevron" aria-hidden="true">⌄</span></summary><div class="job-detail"><p><b>为什么推荐：</b>需要把复杂信息组织成清晰内容，同时持续产生选题，并控制表达风格与呈现质量。</p><p><b>计入指数：</b>语言表达 88 分 · 创造生成 63 分 · 美学感知 69 分</p><p><b>先确认：</b>是否喜欢在篇幅和截止时间内反复改稿？</p><p><b>可以先试：</b>把一篇长说明改成一页读者指南。</p></div></details></div>
+      </div>
+      <div class="panel section" id="actionPlan" hidden>
+        <h3>行动计划</h3><p class="section-lead" id="planIntro">以「数据分析 / 商业分析」为例，先试做，再积累，最后验证方向。</p><ol class="plan-list" id="planList"><li><h4>近 1 个月<span>启动期</span></h4><p>从公开数据挑一个问题，用两张图说明结论。</p><p class="plan-output"><strong>留下什么：</strong>一份试做记录，写下做得顺手和卡住的各一处。</p></li><li><h4>1–3 个月<span>积累期</span></h4><p>把分析做成简报，请一位读者指出看不懂的地方。</p><p class="plan-output"><strong>留下什么：</strong>一份可展示的成果，附上反馈和修改记录。</p></li><li><h4>3–6 个月<span>整合期</span></h4><p>整理两份案例，比较不同岗位更看重数据处理还是业务沟通。</p><p class="plan-output"><strong>做个决定：</strong>继续投入这个方向，还是换一个推荐方向再试。</p></li></ol>
+      </div>
+      <nav class="demo-nav" aria-label="模拟示例"><a href="index.html">返回全部示例</a><a href="user-research.html">上一组：用户研究</a><a href="product-management.html">下一组：产品经理</a></nav>
+      <div class="footer">结果仅用于自我探索。职业选择还需要结合经验、能力、机会、收入与生活方式综合判断。</div>
+    </section>
+  </main>
+
+  
+</body>
+</html>

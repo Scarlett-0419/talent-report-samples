@@ -146,38 +146,243 @@
   <main class="shell">
     <div class="brand"><span class="mark" aria-hidden="true"></span><span>天赋方向实验室</span></div>
 
-    
+    <section id="home">
+      <div class="panel hero">
+        <div class="eyebrow">10-dimensional talent profile</div>
+        <h1>我擅长<br>什么？</h1>
+        <p>用40道生活场景题，回顾你在学习、工作和生活里常用的做法，看看哪些方向值得先去试试。</p>
+        <div class="facts"><span class="pill">40道题</span><span class="pill">约8分钟</span><span class="pill">10维雷达图</span><span class="pill">职业方向建议</span></div>
+        <button class="primary" id="startBtn">开始测评</button>
+      </div>
+      <div class="panel mini-map">
+        <strong>这次会看哪些天赋？</strong>
+        <div class="dimension-cloud"><span>语言表达</span><span>逻辑推理</span><span>空间视觉</span><span>自我洞察</span><span>人际理解</span><span>身体动觉</span><span>音乐感知</span><span>自然观察</span><span>创造生成</span><span>美学感知</span></div>
+        <div class="notice">说明：本测评参考多元智能理论并加入创造、美学两个应用维度，属于自我探索工具，不是医学、心理诊断或职业资格测试。</div>
+      </div>
+    </section>
 
-    
+    <section id="quiz" class="panel quiz-card" aria-live="polite">
+      <div class="progress-top"><span id="progressText">第1题 / 40题</span><span>按最近一年的真实表现选择</span></div>
+      <div class="track"><div class="fill" id="progressFill"></div></div>
+      <div class="question-kicker" id="questionKicker">生活场景</div>
+      <div class="question" id="questionText"></div>
+      <div class="options" id="options"></div>
+      <button class="secondary" type="button" id="skipBtn" style="margin-top:12px">没遇到过 / 不好判断</button>
+    </section>
 
-    <section id="result" style="display:block"><div class="demo-links"><span class="demo-badge">模拟作答 · 10 / 10</span> <a href="index.html">查看全部示例</a></div>
+    <section id="result"><div class="demo-links"><span class="demo-badge">模拟作答 · 10 / 10</span> <a href="index.html">查看全部示例</a></div>
       <div class="panel result-head">
-        <div class="eyebrow" id="reportKicker">优先探索 · 第 1 名</div>
-        <div class="report-lead"><div><h2 id="profileName">自然教育 / 环境方向</h2><p id="profileSummary">需要长期观察自然系统，并把专业知识转化为公众能够理解和参与的内容。</p></div><div id="leadScore"><div class="report-meter" style="--score:90%" role="img" aria-label="探索指数 90%"><span>90%<small>探索指数</small></span></div></div></div>
-        <ul class="report-tags" id="topTalents" aria-label="本次突出维度"><li>自然观察</li><li>语言表达</li><li>人际理解</li></ul>
+        <div class="eyebrow" id="reportKicker">你的十维报告</div>
+        <div class="report-lead"><div><h2 id="profileName">正在生成结果</h2><p id="profileSummary"></p></div><div id="leadScore" hidden></div></div>
+        <ul class="report-tags" id="topTalents" aria-label="本次突出维度"></ul>
         <p style="font-size:.8125rem">探索指数不代表胜任、录取或成功概率。</p>
       </div>
       <div class="panel section chart-panel">
         <h3>你的十维图谱</h3><p class="section-lead">紫色加粗标出本次较突出的维度。每维至少需要 3 道有效回答。</p>
-        <div class="chart-wrap"><svg id="radar" viewBox="0 0 360 288" role="img" aria-label="十维天赋雷达图"><polygon points="180,126.8 190.10990633943055,130.08490769675092 196.35817208027663,138.6849076967509 196.35817208027663,149.3150923032491 190.10990633943055,157.91509230324908 180,161.2 169.89009366056948,157.91509230324908 163.64182791972337,149.3150923032491 163.64182791972337,138.6849076967509 169.89009366056945,130.08490769675092" fill="none" stroke="#ddd2df" stroke-width="1.5"/><polygon points="180,109.6 200.21981267886108,116.1698153935018 212.71634416055326,133.36981539350182 212.71634416055326,154.63018460649818 200.21981267886108,171.8301846064982 180,178.4 159.78018732113892,171.8301846064982 147.28365583944674,154.6301846064982 147.2836558394467,133.36981539350182 159.78018732113892,116.1698153935018" fill="none" stroke="#ddd2df" stroke-width="1.5"/><polygon points="180,92.4 210.32971901829163,102.25472309025271 229.07451624082992,128.0547230902527 229.07451624082992,159.9452769097473 210.32971901829163,185.7452769097473 180,195.6 149.6702809817084,185.7452769097473 130.92548375917008,159.9452769097473 130.92548375917008,128.0547230902527 149.67028098170837,102.25472309025272" fill="none" stroke="#ddd2df" stroke-width="1.5"/><polygon points="180,75.2 220.43962535772215,88.33963078700361 245.43268832110655,122.73963078700362 245.43268832110655,165.26036921299638 220.43962535772215,199.6603692129964 180,212.8 139.56037464227785,199.6603692129964 114.56731167889345,165.26036921299638 114.56731167889343,122.73963078700362 139.56037464227785,88.33963078700363" fill="none" stroke="#ddd2df" stroke-width="1.5"/><polygon points="180,58 230.5495316971527,74.42453848375452 261.7908604013832,117.42453848375453 261.7908604013832,170.57546151624547 230.5495316971527,213.57546151624547 180,230 129.45046830284733,213.57546151624547 98.2091395986168,170.5754615162455 98.20913959861679,117.42453848375453 129.4504683028473,74.42453848375453" fill="none" stroke="#ddd2df" stroke-width="1.5"/><line x1="180" y1="144" x2="180" y2="58" stroke="#e8dfe9"/><line x1="180" y1="144" x2="230.5495316971527" y2="74.42453848375452" stroke="#e8dfe9"/><line x1="180" y1="144" x2="261.7908604013832" y2="117.42453848375453" stroke="#e8dfe9"/><line x1="180" y1="144" x2="261.7908604013832" y2="170.57546151624547" stroke="#e8dfe9"/><line x1="180" y1="144" x2="230.5495316971527" y2="213.57546151624547" stroke="#e8dfe9"/><line x1="180" y1="144" x2="180" y2="230" stroke="#e8dfe9"/><line x1="180" y1="144" x2="129.45046830284733" y2="213.57546151624547" stroke="#e8dfe9"/><line x1="180" y1="144" x2="98.2091395986168" y2="170.5754615162455" stroke="#e8dfe9"/><line x1="180" y1="144" x2="98.20913959861679" y2="117.42453848375453" stroke="#e8dfe9"/><line x1="180" y1="144" x2="129.4504683028473" y2="74.42453848375453" stroke="#e8dfe9"/><polygon points="180,68.32 211.84620496920618,100.16745924476535 231.5282420528714,127.25745924476536 231.5282420528714,160.74254075523464 224.48358789349436,205.22640613429604 180,198.18 145.12082312896464,192.0070684462094 103.11659122269978,168.98093382527077 128.47175794712857,127.25745924476536 148.1537950307938,100.16745924476535" fill="#a98aff38" stroke="#8059ec" stroke-width="2.5" stroke-linejoin="round"/><circle cx="180" cy="68.32" r="4.5" fill="#8059ec" stroke="white" stroke-width="1.5"/><text x="180" y="22" text-anchor="middle" font-size="17" font-weight="800" fill="#6037c8">语言表达</text><text x="180" y="39" text-anchor="middle" font-size="15" fill="#565368">88分</text><circle cx="211.84620496920618" cy="100.16745924476535" r="3" fill="#8059ec" stroke="white" stroke-width="1.5"/><text x="249.35865977051185" y="44.5359946637562" text-anchor="middle" font-size="17" font-weight="500" fill="#514961">逻辑推理</text><text x="249.35865977051185" y="61.5359946637562" text-anchor="middle" font-size="15" fill="#565368">63分</text><circle cx="231.5282420528714" cy="127.25745924476536" r="3" fill="#8059ec" stroke="white" stroke-width="1.5"/><text x="292.22466892282813" y="103.53599466375621" text-anchor="middle" font-size="17" font-weight="500" fill="#514961">空间视觉</text><text x="292.22466892282813" y="120.53599466375621" text-anchor="middle" font-size="15" fill="#565368">63分</text><circle cx="231.5282420528714" cy="160.74254075523464" r="3" fill="#8059ec" stroke="white" stroke-width="1.5"/><text x="292.22466892282813" y="176.4640053362438" text-anchor="middle" font-size="17" font-weight="500" fill="#514961">自我洞察</text><text x="292.22466892282813" y="193.4640053362438" text-anchor="middle" font-size="15" fill="#565368">63分</text><circle cx="224.48358789349436" cy="205.22640613429604" r="4.5" fill="#8059ec" stroke="white" stroke-width="1.5"/><text x="249.35865977051185" y="235.46400533624382" text-anchor="middle" font-size="17" font-weight="800" fill="#6037c8">人际理解</text><text x="249.35865977051185" y="252.46400533624382" text-anchor="middle" font-size="15" fill="#565368">88分</text><circle cx="180" cy="198.18" r="3" fill="#8059ec" stroke="white" stroke-width="1.5"/><text x="180" y="258" text-anchor="middle" font-size="17" font-weight="500" fill="#514961">身体动觉</text><text x="180" y="275" text-anchor="middle" font-size="15" fill="#565368">63分</text><circle cx="145.12082312896464" cy="192.0070684462094" r="3" fill="#8059ec" stroke="white" stroke-width="1.5"/><text x="110.64134022948818" y="235.46400533624382" text-anchor="middle" font-size="17" font-weight="500" fill="#514961">音乐感知</text><text x="110.64134022948818" y="252.46400533624382" text-anchor="middle" font-size="15" fill="#565368">69分</text><circle cx="103.11659122269978" cy="168.98093382527077" r="4.5" fill="#8059ec" stroke="white" stroke-width="1.5"/><text x="67.77533107717188" y="176.46400533624382" text-anchor="middle" font-size="17" font-weight="800" fill="#6037c8">自然观察</text><text x="67.77533107717188" y="193.46400533624382" text-anchor="middle" font-size="15" fill="#565368">94分</text><circle cx="128.47175794712857" cy="127.25745924476536" r="3" fill="#8059ec" stroke="white" stroke-width="1.5"/><text x="67.77533107717187" y="103.53599466375621" text-anchor="middle" font-size="17" font-weight="500" fill="#514961">创造生成</text><text x="67.77533107717187" y="120.53599466375621" text-anchor="middle" font-size="15" fill="#565368">63分</text><circle cx="148.1537950307938" cy="100.16745924476535" r="3" fill="#8059ec" stroke="white" stroke-width="1.5"/><text x="110.64134022948815" y="44.53599466375621" text-anchor="middle" font-size="17" font-weight="500" fill="#514961">美学感知</text><text x="110.64134022948815" y="61.53599466375621" text-anchor="middle" font-size="15" fill="#565368">63分</text></svg></div>
-        <aside class="report-insight"><h4>你的能力组合特点</h4><div id="profileInsight"><p>你自评较常使用的做法集中在<strong>自然观察、语言表达、人际理解</strong>。可以从这些维度相关的工作任务试起。</p><dl class="fit-groups"><div><dt>优先探索</dt><dd><span>自然教育 / 环境方向</span><span>教师 / 培训师</span><span>人力资源 / 组织发展</span></dd></div><div><dt>先试再决定</dt><dd><span>从推荐卡的小任务开始</span><span>低分不等于不适合</span></dd></div></dl></div></aside>
+        <div class="chart-wrap"><svg id="radar" viewBox="0 0 360 288" role="img" aria-label="十维天赋雷达图"></svg></div>
+        <aside class="report-insight"><h4>你的能力组合特点</h4><div id="profileInsight"></div></aside>
       </div>
       <div class="panel section">
         <h3>十个维度，从高到低</h3><p class="section-lead">把分数当作探索顺序，而不是人与人比较的排名。</p>
-        <div class="bars" id="scoreBars"><div class="bar-row peak"><span class="dim-icon" aria-hidden="true">🌿</span><div class="bar-label">自然观察</div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:94%;background:#8059ec"></div></div><div class="bar-score">94</div></div><div class="bar-row peak"><span class="dim-icon" aria-hidden="true">📖</span><div class="bar-label">语言表达</div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:88%;background:#8059ec"></div></div><div class="bar-score">88</div></div><div class="bar-row peak"><span class="dim-icon" aria-hidden="true">🤝</span><div class="bar-label">人际理解</div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:88%;background:#8059ec"></div></div><div class="bar-score">88</div></div><div class="bar-row "><span class="dim-icon" aria-hidden="true">🎵</span><div class="bar-label">音乐感知</div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:69%;background:#ad98e6"></div></div><div class="bar-score">69</div></div><div class="bar-row "><span class="dim-icon" aria-hidden="true">🔢</span><div class="bar-label">逻辑推理</div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:63%;background:#ad98e6"></div></div><div class="bar-score">63</div></div><div class="bar-row "><span class="dim-icon" aria-hidden="true">📐</span><div class="bar-label">空间视觉</div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:63%;background:#ad98e6"></div></div><div class="bar-score">63</div></div><div class="bar-row "><span class="dim-icon" aria-hidden="true">🧠</span><div class="bar-label">自我洞察</div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:63%;background:#ad98e6"></div></div><div class="bar-score">63</div></div><div class="bar-row "><span class="dim-icon" aria-hidden="true">👣</span><div class="bar-label">身体动觉</div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:63%;background:#ad98e6"></div></div><div class="bar-score">63</div></div><div class="bar-row "><span class="dim-icon" aria-hidden="true">💡</span><div class="bar-label">创造生成</div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:63%;background:#ad98e6"></div></div><div class="bar-score">63</div></div><div class="bar-row "><span class="dim-icon" aria-hidden="true">🎨</span><div class="bar-label">美学感知</div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:63%;background:#ad98e6"></div></div><div class="bar-score">63</div></div></div>
+        <div class="bars" id="scoreBars"></div>
       </div>
       <div class="panel section">
         <h3>值得探索的职业方向</h3><p class="section-lead">最多展示 8 个。百分比是按岗位相关维度计算的探索指数，不是录取率或胜任概率。</p>
-        <div class="career-list" id="careerList"><details class="career" open><summary><span class="job-rank">1</span><span class="job-title">自然教育 / 环境方向<span class="job-short">需要长期观察自然系统，并把专业知识转化为公众能够理解和参与的内容。</span></span><div class="report-meter" style="--score:90%" role="img" aria-label="探索指数 90%"><span>90%</span></div><span class="job-chevron" aria-hidden="true">⌄</span></summary><div class="job-detail"><p><b>为什么推荐：</b>需要长期观察自然系统，并把专业知识转化为公众能够理解和参与的内容。</p><p><b>计入指数：</b>自然观察 94 分 · 人际理解 88 分 · 语言表达 88 分</p><p><b>先确认：</b>是否愿意兼顾内容准备、现场组织和讲解？</p><p><b>可以先试：</b>给身边的一种植物做一张图文观察卡。</p></div></details><details class="career" open><summary><span class="job-rank">2</span><span class="job-title">教师 / 培训师<span class="job-short">需要把知识讲清楚、观察学习者反应，并根据反馈调整讲解方式。</span></span><div class="report-meter" style="--score:80%" role="img" aria-label="探索指数 80%"><span>80%</span></div><span class="job-chevron" aria-hidden="true">⌄</span></summary><div class="job-detail"><p><b>为什么推荐：</b>需要把知识讲清楚、观察学习者反应，并根据反馈调整讲解方式。</p><p><b>计入指数：</b>语言表达 88 分 · 人际理解 88 分 · 自我洞察 63 分</p><p><b>先确认：</b>是否喜欢准备讲解、收集反馈，并适应不同学习节奏？</p><p><b>可以先试：</b>用五分钟给一位朋友讲明白一个陌生概念。</p></div></details><details class="career" open><summary><span class="job-rank">3</span><span class="job-title">人力资源 / 组织发展<span class="job-short">需要理解人的动机、建立信任、做好沟通，并帮助个人与组织共同成长。</span></span><div class="report-meter" style="--score:80%" role="img" aria-label="探索指数 80%"><span>80%</span></div><span class="job-chevron" aria-hidden="true">⌄</span></summary><div class="job-detail"><p><b>为什么推荐：</b>需要理解人的动机、建立信任、做好沟通，并帮助个人与组织共同成长。</p><p><b>计入指数：</b>人际理解 88 分 · 语言表达 88 分 · 自我洞察 63 分</p><p><b>先确认：</b>是否愿意在持续沟通之外，认真做记录和评价？</p><p><b>可以先试：</b>为一个模拟岗位设计五个行为面试问题。</p></div></details><details class="career" ><summary><span class="job-rank">4</span><span class="job-title">运动 / 舞蹈 / 表演<span class="job-short">依赖身体控制、节奏感和现场互动，通过动作完成表达与反馈。</span></span><div class="report-meter" style="--score:73%" role="img" aria-label="探索指数 73%"><span>73%</span></div><span class="job-chevron" aria-hidden="true">⌄</span></summary><div class="job-detail"><p><b>为什么推荐：</b>依赖身体控制、节奏感和现场互动，通过动作完成表达与反馈。</p><p><b>计入指数：</b>身体动觉 63 分 · 音乐感知 69 分 · 人际理解 88 分</p><p><b>先确认：</b>是否愿意重复练习并接受排练反馈？</p><p><b>可以先试：</b>选一段音乐，编出一组八拍动作并录下来复盘。</p></div></details><details class="career" ><summary><span class="job-rank">5</span><span class="job-title">园艺 / 宠物 / 生物相关<span class="job-short">既需要识别生命与环境细节，也要动手照料、记录并判断变化原因。</span></span><div class="report-meter" style="--score:73%" role="img" aria-label="探索指数 73%"><span>73%</span></div><span class="job-chevron" aria-hidden="true">⌄</span></summary><div class="job-detail"><p><b>为什么推荐：</b>既需要识别生命与环境细节，也要动手照料、记录并判断变化原因。</p><p><b>计入指数：</b>自然观察 94 分 · 身体动觉 63 分 · 逻辑推理 63 分</p><p><b>先确认：</b>是否接受日常照护中的重复工作和不确定结果？</p><p><b>可以先试：</b>选一株植物，连续记录光照和叶片变化。</p></div></details><details class="career" ><summary><span class="job-rank">6</span><span class="job-title">内容策划 / 编辑<span class="job-short">需要把复杂信息组织成清晰内容，同时持续产生选题，并控制表达风格与呈现质量。</span></span><div class="report-meter" style="--score:71%" role="img" aria-label="探索指数 71%"><span>71%</span></div><span class="job-chevron" aria-hidden="true">⌄</span></summary><div class="job-detail"><p><b>为什么推荐：</b>需要把复杂信息组织成清晰内容，同时持续产生选题，并控制表达风格与呈现质量。</p><p><b>计入指数：</b>语言表达 88 分 · 创造生成 63 分 · 美学感知 63 分</p><p><b>先确认：</b>是否喜欢在篇幅和截止时间内反复改稿？</p><p><b>可以先试：</b>把一篇长说明改成一页读者指南。</p></div></details><details class="career" ><summary><span class="job-rank">7</span><span class="job-title">品牌策划 / 创意营销<span class="job-short">既要提出有辨识度的创意，也要理解受众感受，并让视觉与语言保持一致。</span></span><div class="report-meter" style="--score:71%" role="img" aria-label="探索指数 71%"><span>71%</span></div><span class="job-chevron" aria-hidden="true">⌄</span></summary><div class="job-detail"><p><b>为什么推荐：</b>既要提出有辨识度的创意，也要理解受众感受，并让视觉与语言保持一致。</p><p><b>计入指数：</b>创造生成 63 分 · 美学感知 63 分 · 人际理解 88 分</p><p><b>先确认：</b>是否愿意为风格选择解释受众和预算依据？</p><p><b>可以先试：</b>给一家熟悉的小店做两版风格板。</p></div></details><details class="career" ><summary><span class="job-rank">8</span><span class="job-title">用户研究 / 心理相关<span class="job-short">需要倾听和理解人，同时保持反思能力，用证据而不是直觉形成判断。</span></span><div class="report-meter" style="--score:71%" role="img" aria-label="探索指数 71%"><span>71%</span></div><span class="job-chevron" aria-hidden="true">⌄</span></summary><div class="job-detail"><p><b>为什么推荐：</b>需要倾听和理解人，同时保持反思能力，用证据而不是直觉形成判断。</p><p><b>计入指数：</b>人际理解 88 分 · 自我洞察 63 分 · 逻辑推理 63 分</p><p><b>先确认：</b>是否愿意整理访谈记录，并区分观察和自己的推测？</p><p><b>可以先试：</b>围绕一个日用品写五个不带暗示的访谈问题。</p></div></details></div>
+        <div class="career-list" id="careerList"></div>
       </div>
       <div class="panel section" id="actionPlan" hidden>
-        <h3>行动计划</h3><p class="section-lead" id="planIntro">以「自然教育 / 环境方向」为例，先试做，再积累，最后验证方向。</p><ol class="plan-list" id="planList"><li><h4>近 1 个月<span>启动期</span></h4><p>给身边的一种植物做一张图文观察卡。</p><p class="plan-output"><strong>留下什么：</strong>一份试做记录，写下做得顺手和卡住的各一处。</p></li><li><h4>1–3 个月<span>积累期</span></h4><p>准备一次短观察活动，请参加者指出最难懂的部分。</p><p class="plan-output"><strong>留下什么：</strong>一份可展示的成果，附上反馈和修改记录。</p></li><li><h4>3–6 个月<span>整合期</span></h4><p>整理活动记录，了解自然教育岗位和相关资格要求。</p><p class="plan-output"><strong>做个决定：</strong>继续投入这个方向，还是换一个推荐方向再试。</p></li></ol>
+        <h3>行动计划</h3><p class="section-lead" id="planIntro"></p><ol class="plan-list" id="planList"></ol>
       </div>
       <nav class="demo-nav" aria-label="模拟示例"><a href="index.html">返回全部示例</a><a href="engineering.html">上一组：工程研发</a></nav>
       <div class="footer">结果仅用于自我探索。职业选择还需要结合经验、能力、机会、收入与生活方式综合判断。</div>
     </section>
   </main>
 
-  
+  <script>
+    const dims = {
+      verbal:{name:'语言表达',short:'语言',color:'#e95d78',desc:'对文字、叙述和表达敏感，容易把想法组织成别人听得懂的内容。',use:'写作、讲解、采访、编辑、传播'},
+      logic:{name:'逻辑推理',short:'逻辑',color:'#5669cf',desc:'喜欢寻找规律、拆解因果，并用证据判断问题。',use:'分析、研究、编程、策略、决策'},
+      spatial:{name:'空间视觉',short:'空间',color:'#8b58c5',desc:'对形状、结构、布局和画面关系敏感，能在脑中想象视觉结果。',use:'设计、建筑、影像、产品、空间规划'},
+      self:{name:'自我洞察',short:'内省',color:'#b54d8d',desc:'能觉察自己的感受、动机与价值取向，愿意进行独立反思。',use:'咨询、写作、研究、个人发展、深度决策'},
+      people:{name:'人际理解',short:'人际',color:'#ef8a45',desc:'容易读懂他人的需求和情绪，擅长建立信任、协调与支持。',use:'教育、人力、咨询、客户、团队协作'},
+      body:{name:'身体动觉',short:'动觉',color:'#35a99b',desc:'通过动作、操作与身体反馈学习得更快，手眼协调和现场反应较好。',use:'运动、表演、医疗操作、手作、现场执行'},
+      music:{name:'音乐感知',short:'音乐',color:'#dd5aa6',desc:'对节奏、旋律、音色和声音层次敏感，容易通过声音记忆和表达。',use:'音乐、音频、表演、声音设计、节奏表达'},
+      nature:{name:'自然观察',short:'自然',color:'#5d9b56',desc:'善于观察、分类和识别细微差异，对生命、环境和自然系统有兴趣。',use:'生物、环境、园艺、宠物、自然教育'},
+      create:{name:'创造生成',short:'创造',color:'#f36f5b',desc:'容易产生新点子，喜欢重新组合资源，为问题寻找不同解法。',use:'策划、产品、内容、创新、创业'},
+      aesthetic:{name:'美学感知',short:'美学',color:'#d79a27',desc:'对色彩、比例、风格、质感和整体氛围敏感，能判断“是否好看、是否协调”。',use:'视觉、品牌、时尚、陈列、审美策划'}
+    };
+    const questions = [
+      ['verbal','给没做过某件事的人讲步骤时，我会先说清楚从哪一步开始。'],
+      ['logic','账单金额和预期不一样时，我会逐项对照，找出差异来自哪里。'],
+      ['spatial','准备移动家具时，我会先想象挪过去后还剩多少走动空间。'],
+      ['self','一天结束后感到特别累时，我会回想是哪项活动消耗了我。'],
+      ['people','对方答应了却显得犹豫时，我会追问他还有什么顾虑。'],
+      ['body','第一次做不熟悉的手工时，我会根据手上的反馈调整用力。'],
+      ['music','听到熟悉的歌换了个版本时，我会留意节拍有没有变化。'],
+      ['nature','经过同一处绿地时，我会注意那里的植物最近有什么变化。'],
+      ['create','筹备一次活动时，我会为同一个主题想出几种不同的玩法。'],
+      ['aesthetic','做一张通知图时，我会用颜色把最重要的信息和其他内容区分开。'],
+      ['people','两人对同一件事意见不同时，我会分别问清他们在意什么。'],
+      ['music','反复听到一段新旋律后，我会尝试不看提示把它哼出来。'],
+      ['self','答应一件事之后觉得勉强时，我会回想当时为什么答应。'],
+      ['verbal','收到一段难读的说明时，我会试着换一种说法把它讲清楚。'],
+      ['aesthetic','几张图要放在同一页时，我会调整它们的颜色，让画面更统一。'],
+      ['logic','同一个问题出现好几次时，我会把每次发生的条件列出来找共同点。'],
+      ['create','手头缺少原先计划用的材料时，我会想办法用现有的东西替代。'],
+      ['spatial','按示意图摆东西时，我会先认出图上的物件在现实中分别对应哪里。'],
+      ['nature','看到两种长得相似的植物时，我会对照它们的叶片找不同。'],
+      ['body','模仿别人示范的动作时，我会边做边调整自己的姿势。'],
+      ['create','一个做法卡住时，我会试一个思路不同的做法，而不是只改小细节。'],
+      ['nature','发现养的植物状态变了，我会对照最近的光照或浇水记录。'],
+      ['body','剪裁或粘贴材料时，我会根据手感调整速度。'],
+      ['people','和不熟悉的人一起做事时，我会问哪种沟通方式对方更方便。'],
+      ['spatial','选收纳盒时，我会估算物品转个方向能不能放进去。'],
+      ['aesthetic','同一份内容有几种字体可选时，我会比较哪一种更符合它要传达的风格。'],
+      ['verbal','向别人转述一场讨论时，我会先提炼大家最后达成的结论。'],
+      ['music','听一首有多种乐器的歌时，我会试着单独跟听其中一条声部。'],
+      ['logic','两种解释都说得通时，我会找能区分它们的证据。'],
+      ['self','两个选择都想要时，我会写下我最不想牺牲的那一项。'],
+      ['aesthetic','做几张同系列的图时，我会检查它们的视觉风格是否统一。'],
+      ['body','手上的动作做不稳时，我会放慢速度练习同一个动作。'],
+      ['logic','第一次试了个办法但不确定是否有效时，我会找一个条件相近的情况作比较。'],
+      ['nature','看到不认识的鸟或昆虫时，我会先记下它有辨识度的外形特征。'],
+      ['verbal','介绍一个陌生概念时，我会找一个对方熟悉的例子来说明。'],
+      ['spatial','从不同角度看同一个物件时，我会把看到的各面对应到同一个立体形状。'],
+      ['self','遇到类似的选择时，我会回想以前什么样的决定后来没有后悔。'],
+      ['create','需要改进一个现成方案时，我会借用其他场景里见过的做法试一试。'],
+      ['people','解释完一件事后，我会问对方哪里还不清楚，再决定从哪儿接着说。'],
+      ['music','听一段节奏时，我会试着连续拍出它的重复型。'],
+    ];
+    const careers = [
+      {name:'内容策划 / 编辑',keys:['verbal','create','aesthetic'],reason:'需要把复杂信息组织成清晰内容，同时持续产生选题，并控制表达风格与呈现质量。'},
+      {name:'品牌策划 / 创意营销',keys:['create','aesthetic','people'],reason:'既要提出有辨识度的创意，也要理解受众感受，并让视觉与语言保持一致。'},
+      {name:'视觉设计 / UI设计',keys:['spatial','aesthetic','create'],reason:'工作核心是处理空间、比例、色彩和体验，再把抽象想法做成可见方案。'},
+      {name:'音乐制作 / 音频内容',keys:['music','create','aesthetic'],reason:'需要分辨节奏与音色、组织声音层次，并用音乐或音频创造完整氛围。'},
+      {name:'教师 / 培训师',keys:['verbal','people','self'],reason:'需要把知识讲清楚、观察学习者反应，并根据反馈调整讲解方式。'},
+      {name:'用户研究 / 心理相关',keys:['people','self','logic'],reason:'需要倾听和理解人，同时保持反思能力，用证据而不是直觉形成判断。'},
+      {name:'数据分析 / 商业分析',keys:['logic','verbal','self'],reason:'不仅要发现数据规律，还要解释结论、识别假设，并支持真实决策。'},
+      {name:'产品经理 / 创新策划',keys:['create','logic','people'],reason:'需要理解用户、拆解问题、提出方案，并在不同限制中持续调整。'},
+      {name:'建筑 / 空间设计',keys:['spatial','aesthetic','logic'],reason:'要在脑中处理结构和空间关系，同时兼顾审美、功能与现实约束。'},
+      {name:'运动 / 舞蹈 / 表演',keys:['body','music','people'],reason:'依赖身体控制、节奏感和现场互动，通过动作完成表达与反馈。'},
+      {name:'工程技术 / 实验研发',keys:['logic','spatial','body'],reason:'需要理解原理和结构，也要通过实际操作、测试与修正让方案运行。'},
+      {name:'自然教育 / 环境方向',keys:['nature','people','verbal'],reason:'需要长期观察自然系统，并把专业知识转化为公众能够理解和参与的内容。'},
+      {name:'园艺 / 宠物 / 生物相关',keys:['nature','body','logic'],reason:'既需要识别生命与环境细节，也要动手照料、记录并判断变化原因。'},
+      {name:'人力资源 / 组织发展',keys:['people','verbal','self'],reason:'需要理解人的动机、建立信任、做好沟通，并帮助个人与组织共同成长。'},
+      {name:'摄影 / 影像创作',keys:['spatial','aesthetic','body'],reason:'需要视觉构图、审美判断和现场操作，把光线、空间与动作变成作品。'}
+    ];
+    const scale=['几乎从不','偶尔','有时','经常','几乎每次'];
+    const icons=['📖','🔢','📐','🧠','🤝','👣','🎵','🌿','💡','🎨'];
+    const jobActions=[
+      ['把一篇长说明改成一页读者指南','接一次真实选题，从提纲做到交稿，按反馈改一轮','整理成稿，看看自己更享受写作、选题还是编辑'],
+      ['给一家熟悉的小店做两版风格板','为一次真实推广写受众说明和视觉提案，收集反馈','整理提案与迭代过程，对照品牌岗位的任务要求'],
+      ['重排一张活动海报，让两人说说第一眼看到了什么','为社团或小店做一份真实宣传物料，按反馈交付','整理两三个前后对比案例，请设计从业者点评'],
+      ['剪一段30秒音频，处理停顿和音量变化','做一期短音频，比较剪辑前后的清晰度和节奏','整理音频样本，比较剪辑、配乐和声音制作的日常工作'],
+      ['用五分钟给一位朋友讲明白一个陌生概念','做一次短分享，根据听众提问调整讲解','整理两份教案或讲解录音，了解目标岗位的资格要求'],
+      ['围绕一个日用品写五个不带暗示的访谈问题','经同意访谈几位使用者，归纳需求并标记原始证据','做成一页研究案例，找从业者复核推论'],
+      ['从公开数据挑一个问题，用两张图说明结论','把分析做成简报，请一位读者指出看不懂的地方','整理两份案例，比较不同岗位更看重数据处理还是业务沟通'],
+      ['选一个常用功能，画出两种更容易完成任务的流程','用纸面原型了解几位使用者在哪一步卡住','整理需求、取舍和验证，判断是否喜欢持续跨团队协调'],
+      ['画一间小店的平面图，标出顾客的走动路线','为一个真实空间做两版布置方案，核对尺寸和预算','整理方案与限制条件，进一步核对不同岗位的专业门槛'],
+      ['选一段音乐，编出一组八拍动作并录下来复盘','排一段短作品，请搭档反馈节奏和动作是否清楚','保留排练与成片，比较自己更喜欢编排还是现场演出'],
+      ['选一个常见小物件，画结构并做一个纸板原型','做两版原型，用同一测试条件记录差异','整理原型、失败记录和测试结果，了解相关技术方向'],
+      ['给身边的一种植物做一张图文观察卡','准备一次短观察活动，请参加者指出最难懂的部分','整理活动记录，了解自然教育岗位和相关资格要求'],
+      ['选一株植物，连续记录光照和叶片变化','在稳定条件下记录照护过程，和自己的早期记录比较','整理观察日志，比较园艺、照护和生物观察的工作内容'],
+      ['为一个模拟岗位设计五个行为面试问题','在获得同意后做一次模拟访谈，比较问题能否得到具体例子','整理访谈提纲与评价规则，区分自己更喜欢招聘还是培训'],
+      ['围绕同一物件拍三张照片，比较角度和光线','为一次真实活动拍一组照片，按需求筛片交付','整理两组作品，判断是否愿意投入布光、沟通和后期']
+    ];
+    const jobChecks=[
+      '是否喜欢在篇幅和截止时间内反复改稿？','是否愿意为风格选择解释受众和预算依据？',
+      '是否愿意按品牌规范和反馈反复改稿？','是否愿意花时间反复试听并修细节？',
+      '是否喜欢准备讲解、收集反馈，并适应不同学习节奏？','是否愿意整理访谈记录，并区分观察和自己的推测？',
+      '是否能接受先清洗数据、核对口径，而不只是画图？','是否愿意花时间沟通取舍、协调和跟进？',
+      '是否能接受现场测量、预算和施工限制？','是否愿意重复练习并接受排练反馈？',
+      '遇到原型失败时，是否愿意记录细节并继续复测？','是否愿意兼顾内容准备、现场组织和讲解？',
+      '是否接受日常照护中的重复工作和不确定结果？','是否愿意在持续沟通之外，认真做记录和评价？',
+      '是否愿意花时间布光、筛片和后期？'
+    ];
+    let index=0, answers=[];
+    const $=s=>document.querySelector(s);
+    function show(id){['home','quiz','result'].forEach(x=>$('#'+x).style.display=x===id?'block':'none');window.scrollTo({top:0,behavior:'smooth'})}
+    function start(){index=0;answers=[];show('quiz');renderQuestion()}
+    function renderQuestion(){
+      const [,text]=questions[index];
+      $('#progressText').textContent=`第${index+1}题 / ${questions.length}题`;
+      $('#progressFill').style.width=`${index/questions.length*100}%`;
+      $('#questionText').textContent=text;
+      $('#options').innerHTML='';
+      scale.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.className='option';b.textContent=x;b.onclick=()=>answer(i+1);$('#options').appendChild(b)})
+    }
+    function answer(value){if(index>=questions.length)return;answers.push(value);index++;if(index<questions.length)renderQuestion();else finish()}
+    function scoreAnswers(values){
+      const groups=Object.fromEntries(Object.keys(dims).map(k=>[k,[]]));
+      questions.forEach(([k],i)=>{if(Number.isInteger(values[i])&&values[i]>=1&&values[i]<=5)groups[k].push(values[i])});
+      return Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,v.length<3?null:Math.round((v.reduce((a,b)=>a+b,0)/v.length-1)*25)]));
+    }
+    function finish(){
+      const scores=scoreAnswers(answers);
+      const sorted=Object.keys(scores).sort((a,b)=>(scores[b]??-1)-(scores[a]??-1));
+      show('result');renderResult(scores,sorted);
+      try{localStorage.setItem('talentTenResult',JSON.stringify({version:2,scores,answers,date:Date.now()}))}catch{}
+    }
+    function renderResult(scores,sorted){
+      const known=sorted.filter(k=>scores[k]!==null);
+      const cutoff=known.length>=3?scores[known[2]]:null;
+      const mixed=known.length>1&&scores[known[0]]===scores[known.at(-1)];
+      const tied=known.length>3&&scores[known[3]]===cutoff;
+      const top=mixed||tied?[]:known.filter(k=>scores[k]>50).slice(0,3);
+      $('#profileName').textContent=!known.length?'暂时没有足够信息':mixed||tied?'本次没有明确的前三项':top.length?top.map(k=>dims[k].name).join(' × '):'本次没有明显高分项';
+      $('#profileSummary').textContent=known.length<10?'每维至少要有 3 道有效回答才显示分数。「没遇到过」不算低分。':'结果描述的是你自评中常用的做法，不代表天生能力。分数接近时，不必过度解读顺序。';
+      const ranked=rankCareers(scores),lead=ranked[0], shared=ranked.filter(c=>c.match===lead?.match).length>1;
+      $('#reportKicker').textContent=lead?(shared?'并列优先探索 · 其中一个方向':'优先探索 · 第 1 名'):'你的十维报告';
+      if(lead){$('#profileName').textContent=lead.name;$('#profileSummary').textContent=lead.reason}
+      $('#leadScore').hidden=!lead;
+      $('#leadScore').innerHTML=lead?meter(lead.match,true):'';
+      renderRadar(scores,top);renderTop(scores,top,ranked);renderBars(scores,sorted,top);renderCareers(scores,ranked);
+      const action=lead&&jobActions[lead.actionIndex];
+      $('#actionPlan').hidden=!action;
+      $('#planIntro').textContent=action?`以「${lead.name}」为例，先试做，再积累，最后验证方向。`:'';
+      $('#planList').innerHTML=action?['近 1 个月','1–3 个月','3–6 个月'].map((label,i)=>`<li><h4>${label}<span>${['启动期','积累期','整合期'][i]}</span></h4><p>${action[i]}。</p><p class="plan-output"><strong>${i===2?'做个决定：':'留下什么：'}</strong>${['一份试做记录，写下做得顺手和卡住的各一处。','一份可展示的成果，附上反馈和修改记录。','继续投入这个方向，还是换一个推荐方向再试。'][i]}</p></li>`).join(''):'';
+    }
+    function point(cx,cy,r,angle){return[cx+Math.cos(angle)*r,cy+Math.sin(angle)*r]}
+    function renderRadar(scores,top){
+      const svg=$('#radar'),keys=Object.keys(dims),cx=180,cy=144,R=86,start=-Math.PI/2;
+      let html='';
+      for(let ring=1;ring<=5;ring++){const pts=keys.map((k,i)=>point(cx,cy,R*ring/5,start+i*2*Math.PI/10).join(',')).join(' ');html+=`<polygon points="${pts}" fill="none" stroke="#ddd2df" stroke-width="1.5"/>`}
+      keys.forEach((k,i)=>{const [x,y]=point(cx,cy,R,start+i*2*Math.PI/10);html+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e8dfe9"/>`});
+      if(keys.every(k=>scores[k]!==null)){
+        const data=keys.map((k,i)=>point(cx,cy,R*scores[k]/100,start+i*2*Math.PI/10).join(',')).join(' ');
+        html+=`<polygon points="${data}" fill="#a98aff38" stroke="#8059ec" stroke-width="2.5" stroke-linejoin="round"/>`;
+      }
+      keys.forEach((k,i)=>{const a=start+i*2*Math.PI/10,score=scores[k],peak=top.includes(k),[lx,ly]=point(cx,cy,R+32,a);
+        if(score!==null){const [x,y]=point(cx,cy,R*score/100,a);html+=`<circle cx="${x}" cy="${y}" r="${peak?4.5:3}" fill="#8059ec" stroke="white" stroke-width="1.5"/>`}
+        html+=`<text x="${lx}" y="${ly-4}" text-anchor="middle" font-size="17" font-weight="${peak?800:500}" fill="${peak?'#6037c8':'#514961'}">${dims[k].name}</text><text x="${lx}" y="${ly+13}" text-anchor="middle" font-size="15" fill="#565368">${score===null?'信息不足':score+'分'}</text>`});
+      svg.innerHTML=html;
+    }
+    function renderTop(scores,top,ranked){
+      $('#topTalents').innerHTML=top.map(k=>`<li>${dims[k].name}</li>`).join('');
+      $('#profileInsight').innerHTML=(top.length?`<p>你自评较常使用的做法集中在<strong>${top.map(k=>dims[k].name).join('、')}</strong>。可以从这些维度相关的工作任务试起。</p>`:'<p>本次不强行划分优势，可以结合下方的有效分数继续观察。</p>')+
+        (ranked.length?`<dl class="fit-groups"><div><dt>优先探索</dt><dd>${ranked.slice(0,3).map(c=>`<span>${c.name}</span>`).join('')}</dd></div><div><dt>先试再决定</dt><dd><span>从推荐卡的小任务开始</span><span>低分不等于不适合</span></dd></div></dl>`:'');
+    }
+    function renderBars(scores,sorted,top){
+      $('#scoreBars').innerHTML=sorted.map(k=>`<div class="bar-row ${top.includes(k)?'peak':''}"><span class="dim-icon" aria-hidden="true">${icons[Object.keys(dims).indexOf(k)]}</span><div class="bar-label">${dims[k].name}</div>${scores[k]===null?'<div>信息不足</div><div aria-hidden="true">—</div>':`<div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:${scores[k]}%;background:${top.includes(k)?'#8059ec':'#ad98e6'}"></div></div><div class="bar-score">${scores[k]}</div>`}</div>`).join('');
+    }
+    function rankCareers(scores){
+      const known=Object.values(scores).filter(s=>s!==null);
+      if(!known.length||known.every(s=>s===known[0]))return [];
+      return careers.filter(c=>c.keys.every(k=>scores[k]!==null))
+        .map(c=>({...c,actionIndex:careers.indexOf(c),match:Math.round(c.keys.reduce((sum,k)=>sum+scores[k],0)/c.keys.length)}))
+        .filter(c=>c.match>50).sort((a,b)=>b.match-a.match).slice(0,8);
+    }
+    function meter(score,hero=false){return `<div class="report-meter" style="--score:${score}%" role="img" aria-label="探索指数 ${score}%"><span>${score}%${hero?'<small>探索指数</small>':''}</span></div>`}
+    function renderCareers(scores,ranked){
+      $('#careerList').innerHTML=ranked.map((c,i)=>{
+        const traits=c.keys.map(k=>`${dims[k].name} ${scores[k]} 分`).join(' · ');
+        return `<details class="career" ${i<3?'open':''}><summary><span class="job-rank">${i+1}</span><span class="job-title">${c.name}<span class="job-short">${c.reason}</span></span>${meter(c.match)}<span class="job-chevron" aria-hidden="true">⌄</span></summary><div class="job-detail"><p><b>为什么推荐：</b>${c.reason}</p><p><b>计入指数：</b>${traits}</p><p><b>先确认：</b>${jobChecks[c.actionIndex]}</p><p><b>可以先试：</b>${jobActions[c.actionIndex][0]}。</p></div></details>`;
+      }).join('')||'<p>本次答案不足以区分出优先探索的方向，不强行给职业排序。</p>';
+    }
+    $('#startBtn').onclick=start;$('#skipBtn').onclick=()=>answer(null);
+    const demoScores=scoreAnswers([5,4,3,3,5,4,4,5,4,3,4,4,4,5,4,3,3,4,5,3,3,4,3,5,3,3,4,3,3,3,4,4,4,5,4,4,4,4,4,4]);
+    const demoKeys=Object.keys(demoScores).sort((a,b)=>demoScores[b]-demoScores[a]);
+    show('result'); renderResult(demoScores,demoKeys);
+  </script>
 </body>
 </html>
